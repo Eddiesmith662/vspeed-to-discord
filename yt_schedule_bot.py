@@ -116,7 +116,7 @@ def main():
         if status == "live":
             headline = f"🔴 **Live now:** {title}"
         else:
-            headline = f"🏁 **Starting <t:{start}:R>:** {title}"
+            headline = f"🏁 **Starting <t:{start}:R>:** {title}\n<t:{start}:F>"
         post_to_discord(f"{headline}\nhttps://www.youtube.com/watch?v={vid}")
         state["posted"].append(vid)
         state["watch"].remove(vid)

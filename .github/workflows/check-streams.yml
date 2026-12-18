@@ -22,7 +22,7 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           YT_HANDLE: VSPEED
           TITLE_KEYWORDS: "goat locker racing league"
-          LEAD_MINUTES: "15"
+          LEAD_MINUTES: "480"
         run: python yt_schedule_bot.py
       - name: Remember stream status
         run: |
