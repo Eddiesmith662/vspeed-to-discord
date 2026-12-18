@@ -1,0 +1,32 @@
+name: Check for live streams
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check YouTube and post to Discord
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          YT_HANDLE: VSPEED
+          TITLE_KEYWORDS: "goat locker racing league"
+          LEAD_MINUTES: "15"
+        run: python yt_schedule_bot.py
+      - name: Remember stream status
+        run: |
+          git config user.name "stream-bot"
+          git config user.email "stream-bot@users.noreply.github.com"
+          git add state.json 2>/dev/null || exit 0
+          git diff --cached --quiet || (git commit -m "Update stream status" && git push)
